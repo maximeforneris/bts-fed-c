@@ -78,6 +78,43 @@
   droite.className = "droite";
   barre.appendChild(droite);
 
+  /* Le style clair ou sombre, au choix du lecteur : option « apparence: choix » du SITE.md
+     (29 novembre 2026, « site prof : mets une option style clair ou sombre »). Le choix est garde
+     sous « apparence.<cle> » ; un script pose en tete de chaque page par site.py l'applique avant
+     l'affichage. Le bouton dit ce qu'il fera : « Clair » sur une page sombre, « Sombre » sur une
+     page claire. */
+  if (window.PLAN.apparence === "choix") {
+    var html = document.documentElement;
+    var cleApp = "apparence." + (window.PLAN.cle || page.getAttribute("data-site"));
+    var estSombre = function () {
+      var t = html.getAttribute("data-theme");
+      if (t) return t === "dark";
+      var m = (getComputedStyle(document.body).backgroundColor || "").match(/[\d.]+/g);
+      if (!m || (m.length > 3 && +m[3] === 0)) {
+        return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+      }
+      return 0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2] < 128;
+    };
+    var boutonApp = document.createElement("button");
+    boutonApp.type = "button";
+    boutonApp.className = "doc-apparence";
+    var majApp = function () {
+      var sombre = estSombre();
+      boutonApp.innerHTML = "<span aria-hidden=\"true\">◐</span><span class=\"mot\">" +
+        (sombre ? "Clair" : "Sombre") + "</span>";
+      boutonApp.title = sombre ? "Passer le site en style clair" : "Passer le site en style sombre";
+    };
+    boutonApp.addEventListener("click", function () {
+      var t = estSombre() ? "light" : "dark";
+      html.setAttribute("data-theme", t);
+      html.style.colorScheme = t;
+      try { localStorage.setItem(cleApp, t); } catch (e) {}
+      majApp();
+    });
+    majApp();
+    droite.appendChild(boutonApp);
+  }
+
   /* Le sommaire de droite se commande comme le plan. Le bouton ne sert que
      la ou cette colonne existe — sous 1 000 px, c'est le sommaire de section
      de la page qui joue ce role, et il est deja sous la barre. */
@@ -143,20 +180,40 @@
     return false;
   });
 
+  /* Les sections de « rubriques: » (29 novembre 2026, « dissocie bien tous les BTS ») : un
+     intertitre avant la premiere rubrique de chacune. */
+  var sectionCour = null;
   espaces.forEach(function (esp) {
+    if (window.PLAN.rubriques && esp.section && esp.section !== sectionCour) {
+      var st = document.createElement("p");
+      /* une section habillee (« [entrepot] » dans rubriques:, 30 novembre 2026) le dit a la charte */
+      st.className = "doc-section" + (esp.section_habillage ? " habillage-" + esp.section_habillage : "");
+      st.textContent = esp.section;
+      plan.appendChild(st);
+    }
+    if (window.PLAN.rubriques) sectionCour = esp.section || null;
     var pages = [];
     (esp.groupes || []).forEach(function (g) { pages = pages.concat(g.pages || []); });
-    var ouvertes = pages.filter(function (p) { return !p.tenue; });
+    /* Une page « annexe » (un plan d'installation range dans une sequence par « dans-sequences: »,
+       26 novembre 2026) se suit comme les autres mais ne se coche pas : elle ne compte pas. */
+    var ouvertes = pages.filter(function (p) { return !p.tenue && !p.annexe; });
     var faites = ouvertes.filter(function (p) { return lues[p.id]; }).length;
     var dedans = pages.some(function (p) { return p.id === ici; });
 
     var d = document.createElement("details");
-    if (dedans || (!ici && esp === espaces[0])) d.open = true;
+    if (window.PLAN.rubriques && esp.section_habillage) d.className = "habillage-" + esp.section_habillage;
+    /* « rubriques: » (29 novembre 2026) : sur l'accueil, les rubriques restent fermees, l'accueil
+       les montre deja en cartes ; sur la page d'une rubrique, la sienne s'ouvre. */
+    var pageRub = window.PLAN.rubriques && esp.url &&
+                  location.pathname.split("/").pop() === esp.url;
+    if (dedans || pageRub || (!ici && esp === espaces[0] && !window.PLAN.rubriques)) d.open = true;
     var s = document.createElement("summary");
     s.innerHTML = "<span>" + esp.nom + "</span>";
     var c = document.createElement("span");
     c.className = "compte";
     c.textContent = faites + " / " + ouvertes.length;
+    /* une rubrique d'outils n'a rien a cocher : pas de « 0 / 0 » */
+    if (window.PLAN.rubriques && !ouvertes.length) c.textContent = "";
     s.appendChild(c);
     d.appendChild(s);
 
@@ -168,9 +225,10 @@
     (esp.groupes || []).forEach(function (g) {
       var cible = d;
       if (g.titre && plusieurs) {
-        var gp = g.pages || [], gOuv = gp.filter(function (p) { return !p.tenue; });
+        var gp = g.pages || [], gOuv = gp.filter(function (p) { return !p.tenue && !p.annexe; });
+        var gAnx = gp.some(function (p) { return p.annexe; });
         var gd = document.createElement("details");
-        gd.className = "groupe-d" + (gOuv.length ? "" : " a-venir");
+        gd.className = "groupe-d" + (gOuv.length || gAnx ? "" : " a-venir");
         if (gp.some(function (p) { return p.id === ici; })) gd.open = true;
         var gs = document.createElement("summary");
         var gt = document.createElement("span");
@@ -178,7 +236,8 @@
         gs.appendChild(gt);
         var gc = document.createElement("span");
         gc.className = "compte";
-        gc.textContent = gOuv.length ? gOuv.filter(function (p) { return lues[p.id]; }).length + " / " + gOuv.length : "à venir";
+        gc.textContent = gOuv.length ? gOuv.filter(function (p) { return lues[p.id]; }).length + " / " + gOuv.length
+                                     : (gAnx ? "" : "à venir");
         gs.appendChild(gc);
         gd.appendChild(gs);
         d.appendChild(gd);
@@ -242,14 +301,14 @@
       fil.appendChild(el);
     };
     cran(window.PLAN.site, racine + "index.html");
-    cran(ouEsp.nom, racine + "index.html#" + ouEsp.id);
+    cran(ouEsp.nom, racine + (ouEsp.url || ("index.html#" + ouEsp.id)));
     if (ouGrp && ouGrp.titre) cran(ouGrp.titre);
     cran(ouPage.k || ouPage.t, null, true);
     zone.insertBefore(fil, page);
 
     var aLire = [];
     (ouEsp.groupes || []).forEach(function (g) {
-      (g.pages || []).forEach(function (p) { if (!p.tenue) aLire.push(p); });
+      (g.pages || []).forEach(function (p) { if (!p.tenue && !p.annexe) aLire.push(p); });
     });
     var jauge = document.createElement("div");
     jauge.className = "doc-jauge";

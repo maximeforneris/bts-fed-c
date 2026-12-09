@@ -5,24 +5,24 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex, nofollow">
 <title>Séance 8 — pertes de charge</title>
-<link rel="stylesheet" href="../assets/kit.css?v=333cf6bc-4ea68e">
-<link rel="stylesheet" href="../assets/site.css?v=333cf6bc-9dda9b">
-<link rel="stylesheet" href="../assets/fluides.css?v=333cf6bc-5cb5d9">
-<link rel="stylesheet" href="../assets/vivant.css?v=333cf6bc-f0c06b">
-<link rel="stylesheet" href="../assets/doc.css?v=333cf6bc-6b85a0">
-<link rel="stylesheet" href="../assets/calculette.css?v=333cf6bc-9f219c">
-<link rel="stylesheet" href="../assets/formulaire.css?v=333cf6bc-ca4bee">
-<link rel="stylesheet" href="../assets/impression.css?v=333cf6bc-b44ddd">
-<script src="../assets/kit.js?v=333cf6bc-9360ff" defer></script>
-<script src="../assets/site.js?v=333cf6bc-8f14b5" defer></script>
-<script src="../assets/vivant.js?v=333cf6bc-6f1fc9" defer></script>
-<script src="../assets/plan.js?v=333cf6bc-35967e" defer></script>
-<script src="../assets/doc.js?v=333cf6bc-adbd1d" defer></script>
-<script src="../assets/nombres.js?v=333cf6bc-c9f0c8" defer></script>
-<script src="../assets/calculette.js?v=333cf6bc-95903e" defer></script>
-<script src="../assets/formulaire.js?v=333cf6bc-d501d8" defer></script>
-<script src="../assets/formulaire-donnees.js?v=333cf6bc-09eeca" defer></script>
-<script src="../assets/outils-page.js?v=333cf6bc-962a5d" defer></script>
+<link rel="stylesheet" href="../assets/kit.css?v=79b48131-4ea68e">
+<link rel="stylesheet" href="../assets/site.css?v=79b48131-9dda9b">
+<link rel="stylesheet" href="../assets/fluides.css?v=79b48131-45a78b">
+<link rel="stylesheet" href="../assets/vivant.css?v=79b48131-f0c06b">
+<link rel="stylesheet" href="../assets/doc.css?v=79b48131-e416c3">
+<link rel="stylesheet" href="../assets/calculette.css?v=79b48131-9f219c">
+<link rel="stylesheet" href="../assets/formulaire.css?v=79b48131-ca4bee">
+<link rel="stylesheet" href="../assets/impression.css?v=79b48131-b44ddd">
+<script src="../assets/kit.js?v=79b48131-cfe6ab" defer></script>
+<script src="../assets/site.js?v=79b48131-8f14b5" defer></script>
+<script src="../assets/vivant.js?v=79b48131-6f1fc9" defer></script>
+<script src="../assets/plan.js?v=79b48131-5a2c35" defer></script>
+<script src="../assets/doc.js?v=79b48131-03488d" defer></script>
+<script src="../assets/nombres.js?v=79b48131-c9f0c8" defer></script>
+<script src="../assets/calculette.js?v=79b48131-95903e" defer></script>
+<script src="../assets/formulaire.js?v=79b48131-d501d8" defer></script>
+<script src="../assets/formulaire-donnees.js?v=79b48131-09eeca" defer></script>
+<script src="../assets/outils-page.js?v=79b48131-962a5d" defer></script>
 
 <div class="page" data-site="bts-fed-c" data-page="cours/J8" data-rang="2">
 <div class="jauge-lecture" id="jauge-lecture"><i></i></div><div class="barre-site"><a class="accueil" href="../index.html">BTS FED option C</a><span class="fil">Séquence 2 · Hydraulique et ECS</span><span class="fleches"><a class="fleche" href="J7.html" rel="prev" title="Séance 7 — réseaux hydrauliques" aria-label="Séance 7 — réseaux hydrauliques">&lsaquo;</a><a class="fleche" href="J9.html" rel="next" title="Séance 9 — point de fonctionnement" aria-label="Séance 9 — point de fonctionnement">&rsaquo;</a></span><button type="button" class="lu" data-lu="cours/J8">Marquer comme lu</button></div>
@@ -37,7 +37,7 @@
   <p class="k-savoirs">Savoirs travaillés</p><div class="savoirs"><span class="tag">A3-1 Pertes de charge · niveau 2</span><span class="tag">A3-2 Caractéristique d'une pompe · niveau 2</span></div>
 </header>
 <aside class="prerequis"><p class="chapeau-p">Avant de commencer</p><ul><li><b><a href="J7.html">Le débit et la vitesse dans un tube</a></b><span class="ou">Séance 7 · Les réseaux hydrauliques</span><span class="car">la perte de charge dépend du carré de la vitesse ; il faut avoir le débit et le diamètre avant de la lire.</span></li><li><b>Lire une échelle logarithmique</b><span class="car">l'abaque des pertes de charge a deux axes en log ; entre 1 et 10 il y a neuf intervalles inégaux, et on se trompe d'un facteur deux en les croyant égaux.</span></li><li><b>Les carrés et la proportionnalité</b><span class="car">Δp est proportionnel à Q² ; doubler le débit quadruple la perte, et c'est ce que la séance fait vérifier sur l'abaque.</span></li></ul></aside>
-<nav class="somm"><div class="in"><a href="#objectifs-de-la-seance">Objectifs de la séance</a><a href="#ce-que-l-eau-perd-en-circulant">Ce que l’eau perd en circulant</a><a href="#l-abaque-a-deux-axes-logarithmiques">L’abaque a deux axes logarithmiques</a><a href="#calculer-plutot-que-lire">Calculer plutôt que lire</a><a href="#ce-qu-on-a-fait-en-seance">Ce qu’on a fait en séance</a><a href="#vous-verifier">Vous vérifier</a><a href="#pour-aller-plus-loin">Pour aller plus loin</a></div></nav>
+<nav class="somm"><div class="in"><a href="#objectifs-de-la-seance">Objectifs de la séance</a><a href="#ce-que-l-eau-perd-en-circulant">Ce que l’eau perd en circulant</a><a href="#l-abaque-a-deux-axes-logarithmiques">L’abaque a deux axes logarithmiques</a><a href="#calculer-plutot-que-lire">Calculer plutôt que lire</a><a href="#la-seance-en-bref">La séance en bref</a><a href="#vous-verifier">Vous vérifier</a><a href="#pour-aller-plus-loin">Pour aller plus loin</a></div></nav>
 <h2 id="objectifs-de-la-seance">Objectifs de la séance</h2>
 <p>La séance 7 a fait circuler l’eau dans le réseau. Faire circuler coûte de la pression, et c’est ce nombre, plus que le débit, qui décide du circulateur.</p>
 <p>À la fin de la séance, vous savez <strong>lire une perte linéique sur l’abaque</strong>, <strong>convertir coudes, tés et vannes en longueur équivalente</strong>, et additionner le tout pour dire ce que le circulateur doit fournir.</p>
@@ -73,7 +73,7 @@
 
 </div>
 <p>Faites varier le diamètre : le débit ne change pas, mais la vitesse et la perte linéique s’effondrent dès qu’on monte d’un calibre. Faites varier le nombre de robinets thermostatiques : leur longueur équivalente pèse souvent plus lourd que tout le tube droit du circuit.</p>
-<h2 id="ce-qu-on-a-fait-en-seance">Ce qu’on a fait en séance</h2>
+<h2 id="la-seance-en-bref">La séance en bref</h2>
 <div class="etapes">
 <ol type="1">
 <li>Lire l’abaque : perte linéique d’un 18 × 1 à 0,3 m³/h</li>

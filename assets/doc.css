@@ -51,6 +51,8 @@
    montrait que « … » ; l'accueil du site reste en tete du plan */
 @media (max-width:819px){.doc-barre.avec-porte .titre{display:none}}
 .doc-plier .mot{display:inline}
+/* le choix clair ou sombre (option « apparence: choix », 29 novembre 2026) */
+.doc-apparence{display:inline-flex;align-items:center;gap:6px}
 .doc-som-plier{display:none}          /* sous 1 000 px : nav.somm joue ce role */
 .doc-barre .replie{opacity:.72}
 .doc-barre .replie:hover{opacity:1}
@@ -255,6 +257,7 @@
   .doc-barre{gap:8px;padding:0 10px}
   .doc-barre .titre{display:none}
   .doc-plier .mot{display:none}
+  .doc-apparence .mot{display:none}
   .doc-barre button,.doc-barre .bouton{font-size:12.5px;padding:8px 10px}
 }
 
@@ -281,3 +284,6 @@
   .doc-plan,.doc-som,.doc-voile,.doc-plan summary::before,
   .doc-jauge .piste i{transition:none}
 }
+
+/* Les sections de « rubriques: » (29 novembre 2026) : un intertitre dans le plan. */
+.doc-plan .doc-section{margin:18px 0 4px;padding:0 6px;font-weight:700;font-size:14px}

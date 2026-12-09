@@ -313,16 +313,38 @@ nav.portes .porte{
 }
 nav.portes .porte::before{display:none}
 nav.portes .porte:hover{background:var(--carte2)}
-/* la porte mise en avant s'inverse : encre en fond, la teinte de l'eau glacee en
-   filet, comme le lien du plan qui la double */
-nav.portes .porte.vedette{background:var(--encre);color:var(--carte);border-color:var(--encre);
-  border-left:5px solid var(--r3)}
-nav.portes .porte.vedette:hover{background:color-mix(in srgb,var(--encre) 86%,var(--r3))}
-nav.portes .porte.vedette .t{color:var(--carte)}
-nav.portes .porte.vedette .d{color:color-mix(in srgb,var(--carte) 78%,var(--encre))}
-/* la teinte melee a la carte reste lisible sur le fond inverse, de jour comme de nuit */
-nav.portes .porte.vedette .n{color:color-mix(in srgb,var(--r3) 50%,var(--carte))}
-nav.portes .porte.vedette .ico{stroke:color-mix(in srgb,var(--r3) 50%,var(--carte))}
+/* la porte mise en avant : un lavis de la teinte de l'eau glacee, le filet plein a gauche, comme le
+   lien du plan qui la double. Elle etait inversee, encre en fond : « la couleur noir ne va pas, il faut
+   que ca se fonde davantage » (26 novembre 2026). */
+nav.portes .porte.vedette{background:color-mix(in srgb,var(--r3) 9%,var(--carte));color:var(--encre);
+  border-color:var(--encre);border-left:5px solid var(--r3)}
+nav.portes .porte.vedette:hover{background:color-mix(in srgb,var(--r3) 16%,var(--carte))}
+nav.portes .porte.vedette .t{color:var(--encre)}
+nav.portes .porte.vedette .d{color:var(--encre2)}
+nav.portes .porte.vedette .n{color:color-mix(in srgb,var(--r3) 72%,var(--encre))}
+nav.portes .porte.vedette .ico{stroke:var(--r3)}
+/* le meme lavis pour les liens mis en avant en tete du plan de gauche (doc.css les met en noir) ;
+   « nav.doc-plan a » l'emporte sur doc.css, charge apres cette feuille */
+nav.doc-plan a.vers-vedette{background:color-mix(in srgb,var(--r3) 10%,var(--carte));color:var(--encre);
+  border-left:4px solid var(--r3)}
+nav.doc-plan a.vers-vedette:hover,nav.doc-plan a.vers-vedette.ici{
+  background:color-mix(in srgb,var(--r3) 18%,var(--carte))}
+
+/* le travail du jour, ramasse (26 novembre 2026, « réduire la taille de cet élément, ne pas autant
+   sauter la ligne ») : moins de marge, un titre plus petit sans le trait des h2, des lignes serrees */
+.travail{padding:11px 18px 5px;margin:4px 0 22px}
+.travail .travail-k{margin:0 0 1px}
+.travail h2{font-size:18px;margin:0 0 5px}
+.travail h2::before{display:none}
+.travail p{margin:0 0 3px}
+.travail ul,.travail ol{margin:0 0 6px}
+.travail li{margin:0 0 2px}
+/* le jour a cote du titre, le meme jour (« ajouter à côté le jour plutôt que dessous ») : la premiere
+   ligne du TRAVAIL.md, quand elle n'est qu'un gras (« **Jeudi 26 novembre** »), monte sur la ligne du titre */
+.travail h2:has(+ p > strong:only-child),
+.travail h2 + p:has(> strong:only-child){display:inline-block;vertical-align:baseline}
+.travail h2 + p:has(> strong:only-child){margin:0 0 5px 10px;font-size:17px}
+.travail h2 + p:has(> strong:only-child)::before{content:"·";margin-right:10px;color:var(--encre2);font-weight:400}
 
 /* ─── les fiches transversales ─── */
 .espace>h2{
@@ -512,9 +534,17 @@ html{scrollbar-color:var(--trait) var(--fond);scrollbar-width:thin}
 
    On sort donc d'`auto-fit`, qui décide seul, pour des comptes explicites :
    quatre, puis deux, puis une. Jamais trois, donc jamais d'orphelin. */
+/* Cinq portes depuis le 26 novembre 2026, cote a cote sur un ecran large (« affiche les 5 cote a
+   cote ») : cinq colonnes, puis trois (trois et deux), puis deux, la derniere seule prenant toute la
+   rangee. Le seuil des cinq est mesure sur la largeur de la page, plan de gauche ouvert. */
 nav.portes{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (min-width:1150px){
-  nav.portes{grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.portes .porte:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:900px){
+  nav.portes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  nav.portes .porte:last-child:nth-child(odd){grid-column:auto}
+}
+@media (min-width:1300px){
+  nav.portes{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media (max-width:620px){
   nav.portes{grid-template-columns:minmax(0,1fr)}

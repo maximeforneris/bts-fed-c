@@ -4992,7 +4992,7 @@ OUTILS["lecture-dossier"] = {
    la page qu'on va lire, et la carte dit ce qu'il faut avoir lu avant, et ce
    qui ne l'est pas encore. Tout reste dans le navigateur, rien ne sort. */
 OUTILS["carte-prerequis"] = {
-  titre:"Ce qu'il faut avoir lu avant : la carte des prérequis",
+  titre:"À lire avant : la carte des prérequis",
   intro:"Chaque page du site annonce ses prérequis. Mises bout à bout, elles font "+
         "une carte. Choisissez la page que vous allez lire : ses prérequis "+
         "s'allument, et ceux que vous n'avez pas encore marqués « lu » sont en rouge.",

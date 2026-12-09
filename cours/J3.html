@@ -5,24 +5,24 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex, nofollow">
 <title>Séance 3 — conductivité et U</title>
-<link rel="stylesheet" href="../assets/kit.css?v=333cf6bc-4ea68e">
-<link rel="stylesheet" href="../assets/site.css?v=333cf6bc-9dda9b">
-<link rel="stylesheet" href="../assets/fluides.css?v=333cf6bc-5cb5d9">
-<link rel="stylesheet" href="../assets/vivant.css?v=333cf6bc-f0c06b">
-<link rel="stylesheet" href="../assets/doc.css?v=333cf6bc-6b85a0">
-<link rel="stylesheet" href="../assets/calculette.css?v=333cf6bc-9f219c">
-<link rel="stylesheet" href="../assets/formulaire.css?v=333cf6bc-ca4bee">
-<link rel="stylesheet" href="../assets/impression.css?v=333cf6bc-b44ddd">
-<script src="../assets/kit.js?v=333cf6bc-9360ff" defer></script>
-<script src="../assets/site.js?v=333cf6bc-8f14b5" defer></script>
-<script src="../assets/vivant.js?v=333cf6bc-6f1fc9" defer></script>
-<script src="../assets/plan.js?v=333cf6bc-35967e" defer></script>
-<script src="../assets/doc.js?v=333cf6bc-adbd1d" defer></script>
-<script src="../assets/nombres.js?v=333cf6bc-c9f0c8" defer></script>
-<script src="../assets/calculette.js?v=333cf6bc-95903e" defer></script>
-<script src="../assets/formulaire.js?v=333cf6bc-d501d8" defer></script>
-<script src="../assets/formulaire-donnees.js?v=333cf6bc-09eeca" defer></script>
-<script src="../assets/outils-page.js?v=333cf6bc-962a5d" defer></script>
+<link rel="stylesheet" href="../assets/kit.css?v=79b48131-4ea68e">
+<link rel="stylesheet" href="../assets/site.css?v=79b48131-9dda9b">
+<link rel="stylesheet" href="../assets/fluides.css?v=79b48131-45a78b">
+<link rel="stylesheet" href="../assets/vivant.css?v=79b48131-f0c06b">
+<link rel="stylesheet" href="../assets/doc.css?v=79b48131-e416c3">
+<link rel="stylesheet" href="../assets/calculette.css?v=79b48131-9f219c">
+<link rel="stylesheet" href="../assets/formulaire.css?v=79b48131-ca4bee">
+<link rel="stylesheet" href="../assets/impression.css?v=79b48131-b44ddd">
+<script src="../assets/kit.js?v=79b48131-cfe6ab" defer></script>
+<script src="../assets/site.js?v=79b48131-8f14b5" defer></script>
+<script src="../assets/vivant.js?v=79b48131-6f1fc9" defer></script>
+<script src="../assets/plan.js?v=79b48131-5a2c35" defer></script>
+<script src="../assets/doc.js?v=79b48131-03488d" defer></script>
+<script src="../assets/nombres.js?v=79b48131-c9f0c8" defer></script>
+<script src="../assets/calculette.js?v=79b48131-95903e" defer></script>
+<script src="../assets/formulaire.js?v=79b48131-d501d8" defer></script>
+<script src="../assets/formulaire-donnees.js?v=79b48131-09eeca" defer></script>
+<script src="../assets/outils-page.js?v=79b48131-962a5d" defer></script>
 
 <div class="page" data-site="bts-fed-c" data-page="cours/J3" data-rang="1">
 <div class="jauge-lecture" id="jauge-lecture"><i></i></div><div class="barre-site"><a class="accueil" href="../index.html">BTS FED option C</a><span class="fil">Séquence 1 · Thermique du bâtiment</span><span class="fleches"><a class="fleche" href="J2.html" rel="prev" title="Séance 2 — lire un dossier" aria-label="Séance 2 — lire un dossier">&lsaquo;</a><a class="fleche" href="J4.html" rel="next" title="Séance 4 — déperditions" aria-label="Séance 4 — déperditions">&rsaquo;</a></span><button type="button" class="lu" data-lu="cours/J3">Marquer comme lu</button></div>
@@ -37,7 +37,7 @@
   <p class="k-savoirs">Savoirs travaillés</p><div class="savoirs"><span class="tag">A2-3 Bilan thermique · niveau 2</span><span class="tag">A1-2 Composition des parois · niveau 2</span><span class="tag">A2-1 Vocabulaire du génie civil · niveau 2</span></div>
 </header>
 <aside class="prerequis"><p class="chapeau-p">Avant de commencer</p><ul><li><b><a href="J1.html">La puissance thermique en watts</a></b><span class="ou">Séance 1 · L'énergie dans le bâtiment</span><span class="car">U se lit en W/(m²·K), une puissance par mètre carré et par kelvin ; sans le watt de la séance 1, la formule n'a pas de sens.</span></li><li><b><a href="J2.html">Extraire d'un dossier l'épaisseur et le matériau d'une paroi</a></b><span class="ou">Séance 2 · Lire un dossier technique</span><span class="car">le calcul de U commence par la composition de la paroi, lue sur la coupe du dossier.</span></li><li><b>Les fractions et les inverses</b><span class="car">R = e/λ puis U = 1/R ; qui confond une valeur et son inverse trouve un mur isolé plus mauvais qu'une vitre.</span></li></ul></aside>
-<nav class="somm"><div class="in"><a href="#objectifs-de-la-seance">Objectifs de la séance</a><a href="#la-conductivite-propriete-du-materiau">La conductivité, propriété du matériau</a><a href="#de-a-la-paroi-complete">De λ à la paroi complète</a><a href="#ce-que-le-calcul-montre-vraiment">Ce que le calcul montre vraiment</a><a href="#dimensionner-un-isolant">Dimensionner un isolant</a><a href="#on-s-entraine">On s’entraîne</a><a href="#ce-qu-on-a-fait-en-seance">Ce qu’on a fait en séance</a><a href="#vous-verifier">Vous vérifier</a><a href="#pour-aller-plus-loin">Pour aller plus loin</a></div></nav>
+<nav class="somm"><div class="in"><a href="#objectifs-de-la-seance">Objectifs de la séance</a><a href="#la-conductivite-propriete-du-materiau">La conductivité, propriété du matériau</a><a href="#de-a-la-paroi-complete">De λ à la paroi complète</a><a href="#ce-que-le-calcul-montre-vraiment">Ce que le calcul montre vraiment</a><a href="#dimensionner-un-isolant">Dimensionner un isolant</a><a href="#on-s-entraine">On s’entraîne</a><a href="#la-seance-en-bref">La séance en bref</a><a href="#vous-verifier">Vous vérifier</a><a href="#pour-aller-plus-loin">Pour aller plus loin</a></div></nav>
 <h2 id="objectifs-de-la-seance">Objectifs de la séance</h2>
 <p>En séance 1, on vous a donné deux nombres sans explication : U = 2,5 pour un mur non isolé, U = 0,35 pour le même mur isolé. Vous avez calculé des déperditions avec, sans savoir d’où ils sortaient.</p>
 <p>Ils ne se lisent nulle part. Aucun fabricant ne vend un mur « à U = 0,35 » : il vend du parpaing, de l’isolant, du plâtre. <strong>Le U se calcule à partir de la composition de la paroi</strong>, et c’est ce calcul qui occupe la première partie de presque tous les sujets d’U41 : 24 points sur 80 à la session 2026.</p>
@@ -116,7 +116,7 @@
 
 <p>Un devis annonce U = 0,19 pour un mur parpaing 20 cm, isolant 12 cm, BA13 et enduit, en donnant à l’isolant λ = 0,025. Le catalogue du fournisseur indique pour ce produit λ = 0,035. Expliquer au client, en trois lignes, ce que change cette différence.</p>
 </div><div class="indice" hidden>Un λ plus grand, c’est une résistance plus petite pour la même épaisseur. Refaites R total, puis U.</div><ul class="verifier" hidden><li>J’ai dit dans quel sens l’erreur joue, en faveur ou en défaveur du devis</li><li>J’ai recalculé la résistance de l’isolant avec le bon λ</li><li>J’ai conclu sur la conformité avec un U chiffré</li></ul></section>
-<h2 id="ce-qu-on-a-fait-en-seance">Ce qu’on a fait en séance</h2>
+<h2 id="la-seance-en-bref">La séance en bref</h2>
 <div class="etapes">
 <ol type="1">
 <li>Lire le graphique des λ, le plus isolant, le plus conducteur, et le rapport entre les deux</li>

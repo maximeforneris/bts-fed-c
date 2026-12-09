@@ -5,24 +5,24 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex, nofollow">
 <title>Séance 7 — réseaux hydrauliques</title>
-<link rel="stylesheet" href="../assets/kit.css?v=333cf6bc-4ea68e">
-<link rel="stylesheet" href="../assets/site.css?v=333cf6bc-9dda9b">
-<link rel="stylesheet" href="../assets/fluides.css?v=333cf6bc-5cb5d9">
-<link rel="stylesheet" href="../assets/vivant.css?v=333cf6bc-f0c06b">
-<link rel="stylesheet" href="../assets/doc.css?v=333cf6bc-6b85a0">
-<link rel="stylesheet" href="../assets/calculette.css?v=333cf6bc-9f219c">
-<link rel="stylesheet" href="../assets/formulaire.css?v=333cf6bc-ca4bee">
-<link rel="stylesheet" href="../assets/impression.css?v=333cf6bc-b44ddd">
-<script src="../assets/kit.js?v=333cf6bc-9360ff" defer></script>
-<script src="../assets/site.js?v=333cf6bc-8f14b5" defer></script>
-<script src="../assets/vivant.js?v=333cf6bc-6f1fc9" defer></script>
-<script src="../assets/plan.js?v=333cf6bc-35967e" defer></script>
-<script src="../assets/doc.js?v=333cf6bc-adbd1d" defer></script>
-<script src="../assets/nombres.js?v=333cf6bc-c9f0c8" defer></script>
-<script src="../assets/calculette.js?v=333cf6bc-95903e" defer></script>
-<script src="../assets/formulaire.js?v=333cf6bc-d501d8" defer></script>
-<script src="../assets/formulaire-donnees.js?v=333cf6bc-09eeca" defer></script>
-<script src="../assets/outils-page.js?v=333cf6bc-962a5d" defer></script>
+<link rel="stylesheet" href="../assets/kit.css?v=79b48131-4ea68e">
+<link rel="stylesheet" href="../assets/site.css?v=79b48131-9dda9b">
+<link rel="stylesheet" href="../assets/fluides.css?v=79b48131-45a78b">
+<link rel="stylesheet" href="../assets/vivant.css?v=79b48131-f0c06b">
+<link rel="stylesheet" href="../assets/doc.css?v=79b48131-e416c3">
+<link rel="stylesheet" href="../assets/calculette.css?v=79b48131-9f219c">
+<link rel="stylesheet" href="../assets/formulaire.css?v=79b48131-ca4bee">
+<link rel="stylesheet" href="../assets/impression.css?v=79b48131-b44ddd">
+<script src="../assets/kit.js?v=79b48131-cfe6ab" defer></script>
+<script src="../assets/site.js?v=79b48131-8f14b5" defer></script>
+<script src="../assets/vivant.js?v=79b48131-6f1fc9" defer></script>
+<script src="../assets/plan.js?v=79b48131-5a2c35" defer></script>
+<script src="../assets/doc.js?v=79b48131-03488d" defer></script>
+<script src="../assets/nombres.js?v=79b48131-c9f0c8" defer></script>
+<script src="../assets/calculette.js?v=79b48131-95903e" defer></script>
+<script src="../assets/formulaire.js?v=79b48131-d501d8" defer></script>
+<script src="../assets/formulaire-donnees.js?v=79b48131-09eeca" defer></script>
+<script src="../assets/outils-page.js?v=79b48131-962a5d" defer></script>
 
 <div class="page" data-site="bts-fed-c" data-page="cours/J7" data-rang="2">
 <div class="jauge-lecture" id="jauge-lecture"><i></i></div><div class="barre-site"><a class="accueil" href="../index.html">BTS FED option C</a><span class="fil">Séquence 2 · Hydraulique et ECS</span><span class="fleches"><a class="fleche" href="J6.html" rel="prev" title="Séance 6 — la paroi mesurée" aria-label="Séance 6 — la paroi mesurée">&lsaquo;</a><a class="fleche" href="J8.html" rel="next" title="Séance 8 — pertes de charge" aria-label="Séance 8 — pertes de charge">&rsaquo;</a></span><button type="button" class="lu" data-lu="cours/J7">Marquer comme lu</button></div>
@@ -37,7 +37,7 @@
   <p class="k-savoirs">Savoirs travaillés</p><div class="savoirs"><span class="tag">B4-1 Réseaux hydrauliques · niveau 2</span><span class="tag">A3-1 Pertes de charge · niveau 2</span></div>
 </header>
 <aside class="prerequis"><p class="chapeau-p">Avant de commencer</p><ul><li><b><a href="J4.html">Les déperditions pièce par pièce</a></b><span class="ou">Séance 4 · Les déperditions d'un bâtiment</span><span class="car">le débit de chaque radiateur se déduit de la puissance à émettre, donc des déperditions de sa pièce.</span></li><li><b><a href="J1.html">Puissance, débit et écart de température</a></b><span class="ou">Séance 1 · L'énergie dans le bâtiment</span><span class="car">Φ = qm × 4,185 × Δθ est la formule de la séance, avec la puissance en kW et l'écart en K.</span></li><li><b><a href="FICHE-SYMBOLES.html">Les symboles d'un schéma hydraulique</a></b><span class="ou">Lire un circuit hydraulique</span><span class="car">les trois typologies se dessinent avec les mêmes quinze symboles ; on les reconnaît avant de les comparer.</span></li><li><b>Aires, volumes et conversions de débit</b><span class="car">section d'un tube en m², débit en m³/h et en L/s ; la moitié des erreurs de la séance sont des conversions.</span></li></ul></aside>
-<nav class="somm"><div class="in"><a href="#objectifs-de-la-seance">Objectifs de la séance</a><a href="#trois-typologies-trois-compromis">Trois typologies, trois compromis</a><a href="#le-debit-et-la-vitesse-qu-il-impose">Le débit, et la vitesse qu’il impose</a><a href="#retour-direct-retour-inverse">Retour direct, retour inversé</a><a href="#ce-qu-on-a-fait-en-seance">Ce qu’on a fait en séance</a><a href="#vous-verifier">Vous vérifier</a><a href="#pour-aller-plus-loin">Pour aller plus loin</a></div></nav>
+<nav class="somm"><div class="in"><a href="#objectifs-de-la-seance">Objectifs de la séance</a><a href="#trois-typologies-trois-compromis">Trois typologies, trois compromis</a><a href="#le-debit-et-la-vitesse-qu-il-impose">Le débit, et la vitesse qu’il impose</a><a href="#retour-direct-retour-inverse">Retour direct, retour inversé</a><a href="#la-seance-en-bref">La séance en bref</a><a href="#vous-verifier">Vous vérifier</a><a href="#pour-aller-plus-loin">Pour aller plus loin</a></div></nav>
 <h2 id="objectifs-de-la-seance">Objectifs de la séance</h2>
 <p>Jusqu’ici, le débit était un nombre qu’on tirait de P = Q × 1 163 × ΔT. Cette séance le fait circuler : il faut bien l’amener à chaque émetteur, et il existe plusieurs façons de tirer les tubes.</p>
 <p>À la fin de la séance, vous savez <strong>reconnaître un bitube, un monotube et une pieuvre</strong> sur un schéma, dire ce que chacun échange contre quoi, et <strong>repérer l’émetteur qui sera mal alimenté</strong>.</p>
@@ -80,7 +80,7 @@
 <figure class="schema"><div class="dessin" data-schema="retour-inverse"></div><figcaption>Le même réseau, raccordé de deux façons.</figcaption></figure>
 <p>L’eau, comme le courant électrique, emprunte le chemin qui lui résiste le moins. En retour direct, le premier émetteur offre le trajet le plus court : il capte l’essentiel du débit, et le dernier de la ligne reste tiède.</p>
 <p>Le retour inversé corrige cela sans aucun réglage : le collecteur de retour repart de l’autre extrémité, si bien que <strong>chaque circuit parcourt la même longueur totale</strong>. On pose un peu plus de tube et l’équilibrage se fait tout seul.</p>
-<h2 id="ce-qu-on-a-fait-en-seance">Ce qu’on a fait en séance</h2>
+<h2 id="la-seance-en-bref">La séance en bref</h2>
 <div class="etapes">
 <ol type="1">
 <li>Compter les tubes qui arrivent à chaque émetteur, dans les trois typologies</li>
